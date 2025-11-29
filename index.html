@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><span class="red"> HARISH M</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">HOME</a></li>
+      <li><a href="#bio">BIO</a></li>
+      <li><a href="#portfolio">PORTFOLIO</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <div class="mode-toggle">
+      <input type="checkbox" id="mode"/>
+      <label for="mode"></label>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>I BELIEVE IN</h1>
+      <h2>EAT(); SLEEP(); CODE(); REPEAT();</h2>
+    </div>
+  </section>
+
+  <!-- Bio Section -->
+  <section id="bio" class="bio">
+    <div class="container">
+      <h1>HARISH M <span class="red"></span></h1>
+      <div class="bio-content">
+        <img src="./assets.pic.jpg" alt="Your Photo" class="profile-pic"/>
+        <div class="bio-text">
+          <p>I’m Harish M, an Integrated M.Tech (AI & ML) student with strong interest in Data Science, Machine Learning, and AI-driven applications.  </p>
+          <p> I enjoy building ML models, dashboards, and intelligent systems such as RAG-based assistants.I have hands-on experience from internships, where I worked on prediction models, sentiment analysis, and analytics dashboards.</p>
+          <p>I’m focused, curious, and passionate about solving real-world problems using data, AI, and modern development tools..</p>
+          <a href="C:\Users\ASUS\OneDrive\Desktop\module 1\Harish M_resume.pdf" class="btn-resume" download>Download My Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio">
+    <div class="container">
+      <h1>PORTFOLIO</h1>
+      <hr>
+      <p class="subtitle">PROJECTS </p>
+      <div class="projects">
+        <div class="project-card">
+          
+          <h3>1. HR Analytics Dashboard</h3>
+          <p>Built an interactive HR dashboard using SQL and Power BI with 22,000+ records. Designed KPIs, DAX measures, and visual insights for employee performance and attrition analysis.</p>
+        </div>
+        <div class="project-card">
+          
+          <h3>2. RAG-based PDF Chatbot</h3>
+          <p>Developed a document-question answering chatbot using Python, FAISS, and Google Gemini API. Enables natural language queries on PDFs with accurate vector search and multi-turn conversation.</p>
+        </div>
+        <div class="project-card">
+          
+          <h3>3. ARTIFY – AI Image Stylizer</h3>
+          <p>Created a React.js web app that applies artistic styles to images using Gemini Vision API. Ensures identity preservation while transforming photos into multiple art styles.</p>
+        </div>
+        <!-- Add more cards as needed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <h1>SKILLS</h1>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>TECHNICAL SKILLS</h3>
+          <div class="skill"><span>HTML</span><div class="bar"><div style="width:90%"></div></div></div>
+          <div class="skill"><span>CSS</span><div class="bar"><div style="width:85%"></div></div></div>
+          <div class="skill"><span>Python</span><div class="bar"><div style="width:80%"></div></div></div>
+          <div class="skill"><span>SQL</span><div class="bar"><div style="width:75%"></div></div></div>
+          <div class="skill"><span>POWER BI</span><div class="bar"><div style="width:70%"></div></div></div>
+          <div class="skill"><span>TABLEAU</span><div class="bar"><div style="width:70%"></div></div></div>
+
+        </div>
+        <div class="skill-category">
+          <h3>LANGUAGES</h3>
+          <div class="skill"><span>Tamil</span><div class="bar"><div style="width:95%"></div></div></div>
+          <div class="skill"><span>English</span><div class="bar"><div style="width:90%"></div></div></div>
+          <div class="skill"><span>Kannada</span><div class="bar"><div style="width:70%"></div></div></div>
+          <div class="skill"><span>Telugu</span><div class="bar"><div style="width:35%"></div></div></div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h1>CONTACT</h1>
+      <form>
+        <input type="text" placeholder="ENTER YOUR NAME" required />
+        <input type="email" placeholder="ENTER YOUR EMAIL" required />
+        <textarea placeholder="ENTER YOUR MESSAGE" rows="1" required></textarea>
+        <button type="submit" class="btn-send">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Active nav link
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').slice(1) === current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
